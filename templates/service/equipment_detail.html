@@ -3,10 +3,10 @@
 {% block title %}{{ equipment.name }}{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-start mb-3">
+<div class="page-head">
   <div>
-    <h1 class="h3 mb-1">{{ equipment.name }}</h1>
-    <p class="text-muted mb-0">Инвентарный номер: {{ equipment.inventory_number }}</p>
+    <h1 class="page-title">{{ equipment.name }}</h1>
+    <p class="page-subtitle">Инвентарный номер: {{ equipment.inventory_number }} · {{ equipment.location }}</p>
   </div>
   <div class="btn-group">
     <a class="btn btn-primary" href="{{ create_url }}">Создать заявку</a>
@@ -16,7 +16,7 @@
 
 <div class="row g-4">
   <div class="col-lg-4">
-    <div class="card">
+    <div class="card qr-card">
       <div class="card-body">
         <h2 class="h5">QR-паспорт</h2>
         <img class="qr-img" src="{% url 'equipment_qr' equipment.pk %}" alt="QR-код оборудования">
@@ -26,7 +26,7 @@
     <div class="card mt-3">
       <div class="card-body">
         <h2 class="h5">Параметры</h2>
-        <dl class="mb-0">
+        <dl class="definition-grid mb-0">
           <dt>Категория</dt><dd>{{ equipment.category }}</dd>
           <dt>Место установки</dt><dd>{{ equipment.location }}</dd>
           <dt>Критичность</dt><dd>{{ equipment.get_criticality_display }}</dd>
@@ -37,7 +37,7 @@
   </div>
   <div class="col-lg-8">
     <div class="card mb-4">
-      <div class="card-header bg-white fw-semibold">История заявок</div>
+      <div class="card-header">История заявок</div>
       <div class="table-responsive">
         <table class="table table-hover mb-0">
           <thead><tr><th>ID</th><th>Тема</th><th>Статус</th><th>Решение</th></tr></thead>
@@ -45,8 +45,8 @@
             {% for ticket in tickets %}
               <tr>
                 <td>#{{ ticket.id }}</td>
-                <td><a href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></td>
-                <td>{{ ticket.get_status_display }}</td>
+                <td><a class="queue-title" href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a></td>
+                <td><span class="status-pill status-{{ ticket.status }}">{{ ticket.get_status_display }}</span></td>
                 <td>{{ ticket.resolution_summary|truncatechars:90|default:"-" }}</td>
               </tr>
             {% empty %}
@@ -57,10 +57,10 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header bg-white fw-semibold">База решений по оборудованию</div>
+      <div class="card-header">База решений по оборудованию</div>
       <div class="list-group list-group-flush">
         {% for solution in solutions %}
-          <div class="list-group-item">
+          <div class="list-group-item recommendation">
             <div class="fw-semibold">{{ solution.title }}</div>
             <div class="text-muted small">{{ solution.resolution_steps|truncatechars:180 }}</div>
           </div>

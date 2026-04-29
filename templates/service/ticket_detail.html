@@ -3,10 +3,14 @@
 {% block title %}Заявка #{{ ticket.id }}{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-start mb-3">
+<div class="page-head">
   <div>
-    <h1 class="h3 mb-1">#{{ ticket.id }} {{ ticket.title }}</h1>
-    <p class="text-muted mb-0">{{ ticket.equipment }} · {{ ticket.get_status_display }} · {{ ticket.get_priority_display }}</p>
+    <h1 class="page-title">#{{ ticket.id }} {{ ticket.title }}</h1>
+    <p class="page-subtitle">
+      {{ ticket.equipment }} ·
+      <span class="status-pill status-{{ ticket.status }}">{{ ticket.get_status_display }}</span>
+      <span class="priority-pill priority-{{ ticket.priority }}">{{ ticket.get_priority_display }}</span>
+    </p>
   </div>
   <div class="btn-group">
     <a class="btn btn-outline-primary" href="{% url 'ticket_assign' ticket.pk %}">Назначить</a>
@@ -29,15 +33,15 @@
     </div>
 
     <div class="card">
-      <div class="card-header bg-white fw-semibold">Ход работ</div>
-      <div class="list-group list-group-flush">
+      <div class="card-header">Ход работ</div>
+      <div class="card-body pb-0">
         {% for comment in comments %}
-          <div class="list-group-item">
+          <div class="timeline-item">
             <div class="small text-muted">{{ comment.author }} · {{ comment.created_at|date:"d.m.Y H:i" }}</div>
             <div>{{ comment.text|linebreaksbr }}</div>
           </div>
         {% empty %}
-          <div class="list-group-item text-muted">Комментариев пока нет.</div>
+          <div class="text-muted mb-3">Комментариев пока нет.</div>
         {% endfor %}
       </div>
       <div class="card-body border-top">
@@ -51,20 +55,20 @@
   </div>
   <div class="col-lg-4">
     <div class="card mb-4">
-      <div class="card-header bg-white fw-semibold">Оборудование</div>
+      <div class="card-header">Оборудование</div>
       <div class="card-body">
         <a class="fw-semibold" href="{{ ticket.equipment.get_absolute_url }}">{{ ticket.equipment.name }}</a>
         <div class="text-muted small">{{ ticket.equipment.inventory_number }}</div>
       </div>
     </div>
     <div class="card">
-      <div class="card-header bg-white fw-semibold">Похожие решения</div>
+      <div class="card-header">Похожие решения из истории</div>
       <div class="list-group list-group-flush">
         {% for item in recommendations %}
-          <div class="list-group-item">
+          <div class="list-group-item recommendation">
             <div class="d-flex justify-content-between">
               <strong>{{ item.solution.title }}</strong>
-              <span class="badge text-bg-success">{{ item.score }}</span>
+              <span class="score-badge">{{ item.score }}</span>
             </div>
             <div class="small text-muted">{{ item.reason }}</div>
             <div class="mt-2">{{ item.solution.resolution_steps|truncatechars:180 }}</div>
