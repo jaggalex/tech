@@ -397,10 +397,126 @@ a {
   font-size: 14px;
 }
 
+.form-control:focus,
+.form-select:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
 .btn {
   border-radius: 8px;
   font-size: 14px;
   font-weight: 700;
+}
+
+.form-page {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  max-width: 920px;
+  width: 100%;
+}
+
+.form-card-head {
+  border-bottom: 1px solid var(--border);
+  padding: 26px 30px 18px;
+}
+
+.form-card-head h1 {
+  font-size: 28px;
+  font-weight: 780;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.form-card-head p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.app-form {
+  padding: 26px 30px 30px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 18px 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.app-form .form-label {
+  color: var(--text);
+  display: block;
+  font-size: 14px;
+  font-weight: 750;
+  margin-bottom: 7px;
+}
+
+.app-form .form-control,
+.app-form .form-select {
+  min-height: 44px;
+  width: 100%;
+}
+
+.app-form textarea.form-control {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.form-help {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.form-errors {
+  color: #b42318;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.form-errors ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.form-actions {
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 20px;
+}
+
+.comment-form {
+  display: grid;
+  gap: 10px;
+}
+
+.comment-form .form-label {
+  font-size: 14px;
+  font-weight: 750;
+  margin: 0;
+}
+
+.comment-form textarea {
+  min-height: 96px;
 }
 
 .table {

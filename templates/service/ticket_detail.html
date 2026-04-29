@@ -45,9 +45,11 @@
         {% endfor %}
       </div>
       <div class="card-body border-top">
-        <form method="post">
+        <form method="post" class="comment-form">
           {% csrf_token %}
-          {{ comment_form.as_p }}
+          <label class="form-label" for="{{ comment_form.text.id_for_label }}">Комментарий</label>
+          {{ comment_form.text }}
+          {{ comment_form.text.errors }}
           <button class="btn btn-outline-primary">Добавить комментарий</button>
         </form>
       </div>
